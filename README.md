@@ -81,6 +81,16 @@ npm run start
 
 El servidor queda disponible en `http://localhost:3000`.
 
+## Servidor en producción
+
+La API está desplegada en Railway y se puede probar directamente en:
+
+```
+https://proyectofinalnode-production.up.railway.app
+```
+
+Todas las rutas de la sección **Endpoints** se acceden anteponiendo esa URL base.
+
 ## Autenticación
 
 Las rutas de **creación** y **eliminación** de productos están protegidas. Para usarlas:
@@ -146,20 +156,23 @@ Authorization: Bearer <token>
 
 ```bash
 # Login
-curl -X POST http://localhost:3000/auth/login \
+curl -X POST https://proyectofinalnode-production.up.railway.app/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@tienda.com","password":"admin123"}'
 
 # Listar productos
-curl http://localhost:3000/api/products
+curl https://proyectofinalnode-production.up.railway.app/api/products
+
+# Obtener un producto por id
+curl https://proyectofinalnode-production.up.railway.app/api/products/<ID>
 
 # Crear producto (requiere token)
-curl -X POST http://localhost:3000/api/products/create \
+curl -X POST https://proyectofinalnode-production.up.railway.app/api/products/create \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <TOKEN>" \
   -d '{"nombre":"Botines","precio":40000,"categoria":"calzado","stock":3}'
 
 # Eliminar producto (requiere token)
-curl -X DELETE http://localhost:3000/api/products/<ID> \
+curl -X DELETE https://proyectofinalnode-production.up.railway.app/api/products/<ID> \
   -H "Authorization: Bearer <TOKEN>"
 ```
